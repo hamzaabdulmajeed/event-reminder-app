@@ -1,4 +1,3 @@
-import logo from './logo.svg';
 import './App.css';
 import EventCountdownApp from './components/events';
 import Login from "./components/login"

@@ -168,8 +168,6 @@ function EventsCards({events, setEvents, notificationsEnabled}) {
           </div>
         </div>
       </div>
-
-      {/* Notification Status Banner */}
       {notificationsEnabled && (
         <div className="mb-6 bg-green-50 border border-green-200 rounded-lg p-4 flex items-center justify-between">
           <div className="flex items-center space-x-3">
@@ -297,7 +295,6 @@ function EventsCards({events, setEvents, notificationsEnabled}) {
                       </div>
                     </div>
 
-                    {/* Snooze Status Badge */}
                     {notificationsEnabled && <SnoozeStatusBadge eventId={event.id} />}
                     
                     <div className={`bg-gray-50 rounded-lg p-4 mb-4 ${
@@ -321,7 +318,6 @@ function EventsCards({events, setEvents, notificationsEnabled}) {
                       
                       {!timeLeft.isPast ? (
                         <div className="space-y-4">
-                          {/* Progress Ring with Days */}
                           <div className="flex justify-center items-center">
                             <div className="relative inline-block">
                               <ProgressRing 
@@ -346,8 +342,6 @@ function EventsCards({events, setEvents, notificationsEnabled}) {
                               </div>
                             </div>
                           </div>
-
-                          {/* Time Details */}
                           <div className="grid grid-cols-3 gap-2">
                             <div className="text-center bg-white rounded-lg p-2 shadow-sm">
                               <div className={`text-xl font-bold ${
@@ -393,7 +387,6 @@ function EventsCards({events, setEvents, notificationsEnabled}) {
                             </div>
                           </div>
 
-                          {/* Status Badges */}
                           {timeLeft.isUrgent && (
                             <div className="text-center">
                               <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-red-100 text-red-800 animate-pulse">

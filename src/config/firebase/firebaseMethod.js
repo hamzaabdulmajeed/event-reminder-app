@@ -37,7 +37,6 @@ async function register(email, password, fullName) {
   
   return userCredential;
 }
-
 async function login(email, password) {
   return signInWithEmailAndPassword(auth, email, password)
     .then((userCredential) => {

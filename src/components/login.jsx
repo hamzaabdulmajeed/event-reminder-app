@@ -7,8 +7,8 @@ import toast from 'react-hot-toast';
 
 function Login() {
 
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [isSignUp, setIsSignUp] = useState(false);
+  
+const [isSignUp, setIsSignUp] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [fullName, setFullName] = useState("");
@@ -37,7 +37,6 @@ function Login() {
     setIsLoading(true);
     try {
       await login(email, password);
-      setIsLoggedIn(true);
       setEmail("");
       setPassword("");
       navigate("/events");
