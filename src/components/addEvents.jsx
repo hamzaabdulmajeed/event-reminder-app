@@ -1,26 +1,37 @@
 import React, { useState } from 'react';
 import { addEvent } from '../config/firebase/firebaseMethod';
+import toast from 'react-hot-toast';
 
-function AddEvents({ setShowAddEvent, refreshEvents }) {
+function AddEvents({ setShowAddEvent, setEvents }) { 
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [date, setDate] = useState("");
 
   const onSubmit = async () => {
     if (!title || !description || !date) {
-      alert("All fields are required before submitting.");
+      toast.error("All fields are required before submitting.");
       return;
     }
     try {
-      await addEvent({ title, description, date });
-      alert("Event added successfully!");
+      const newEventId = await addEvent({ title, description, date });
+      
+      const newEvent = {
+        id: newEventId,
+        title,
+        description,
+        date,
+        createdAt: new Date(),
+      };
+      
+      setEvents(prevEvents => [...prevEvents, newEvent]);
+      
+      toast.success("Event added successfully!");
       setTitle("");
       setDescription("");
       setDate("");
       setShowAddEvent(false);
-      await refreshEvents();
     } catch (error) {
-      alert(error.message);
+      toast.error(error.message);
     } 
   };
 
@@ -84,7 +95,5 @@ function AddEvents({ setShowAddEvent, refreshEvents }) {
     </div>
   );
 }
-
-
 
 export default AddEvents

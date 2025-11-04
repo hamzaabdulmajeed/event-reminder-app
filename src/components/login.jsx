@@ -3,7 +3,7 @@ import { Calendar } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { login, register } from "../config/firebase/firebaseMethod";
 import { getAuth, onAuthStateChanged } from "firebase/auth";
-
+import toast from 'react-hot-toast';
 
 function Login() {
 
@@ -30,7 +30,7 @@ function Login() {
 
   const signIn = async () => {
     if (!email || !password) {
-      alert("Please fill in both email and password fields.");
+      toast.error("Please fill in both email and password fields.");
       return;
     }
 
@@ -42,7 +42,7 @@ function Login() {
       setPassword("");
       navigate("/events");
     } catch (error) {
-      alert(error.message);
+      toast.error(error.message);
     } finally {
       setIsLoading(false);
     }
@@ -50,12 +50,12 @@ function Login() {
 
   const signUp = async () => {
     if (!email || !password) {
-      alert("Please fill in both email and password fields.");
+      toast.error("Please fill in both email and password fields.");
       return;
     }
 
     if (isSignUp && !fullName) {
-      alert("Please fill in your full name.");
+      toast.error("Please fill in your full name.");
       return;
     }
 
@@ -68,7 +68,7 @@ function Login() {
       setIsSignUp(false);
       navigate("/events");
     } catch (error) {
-      alert(error.message);
+      toast.error(error.message);
     } finally {
       setIsLoading(false);
     }
